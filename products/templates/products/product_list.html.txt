@@ -1,0 +1,21 @@
+<h1>Dynamic Filter Page</h1>
+
+<form method="get">
+    Min Price:
+    <input type="number" name="min_price">
+
+    Max Price:
+    <input type="number" name="max_price">
+
+    <button type="submit">Filter</button>
+</form>
+
+<hr>
+
+<ul>
+{% for p in products %}
+    <li>{{ p.name }} - ₹{{ p.price }}</li>
+{% empty %}
+    <li>No products found</li>
+{% endfor %}
+</ul>
